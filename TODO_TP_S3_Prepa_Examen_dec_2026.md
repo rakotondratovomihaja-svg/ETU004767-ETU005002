@@ -13,17 +13,17 @@
 
 ## Identification du groupe
 
-| Champ | Valeur |
-|---|---|
-| Étudiant 1 : nom, prénom | RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka|
-| Étudiant 1 : numéro étudiant | ETU004767|
-| Étudiant 1 : user Git | rakotondratovomihaja-svg |
-| Étudiant 2 : nom, prénom | RAZAFIMAHALEO Peter Précieux Netanyahou|
-| Étudiant 2 : numéro étudiant |ETU005002 |
-| Étudiant 2 : user Git | Netanyahou|
-| SGBD choisi (MySQL ou PostgreSQL) |MySQL |
-| Lien du dépôt Git |https://github.com/rakotondratovomihaja-svg/ETU004767-ETU005002.git |
-| Date de dernière mise à jour | |
+| Champ                             | Valeur                                                              |
+| --------------------------------- | ------------------------------------------------------------------- |
+| Étudiant 1 : nom, prénom          | RAKOTONDRATOVO Mihajamampionona Koloina Valimbavaka                 |
+| Étudiant 1 : numéro étudiant      | ETU004767                                                           |
+| Étudiant 1 : user Git             | rakotondratovomihaja-svg                                            |
+| Étudiant 2 : nom, prénom          | RAZAFIMAHALEO Peter Précieux Netanyahou                             |
+| Étudiant 2 : numéro étudiant      | ETU005002                                                           |
+| Étudiant 2 : user Git             | Netanyahou                                                          |
+| SGBD choisi (MySQL ou PostgreSQL) | MySQL                                                               |
+| Lien du dépôt Git                 | https://github.com/rakotondratovomihaja-svg/ETU004767-ETU005002.git |
+| Date de dernière mise à jour      |                                                                     |
 
 ## Avancement global
 
@@ -43,14 +43,14 @@
 
 ## 0. Préparation
 
-| ✔ | Tâche | Qui | Statut | Remarque |
-|---|---|---|---|---|
-| [ x ] | Dépôt Git créé et partagé avec l'enseignant | | Fini | |
-| [ x ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | | Fini | |
-| [ x ] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | Fini | |
-| [ ] | Connexion à la base configurée et testée | | À faire | |
-| [ ] | Répartition des tâches entre les deux membres du binôme | | À faire | |
-| [ ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
+| ✔     | Tâche                                                                      | Qui                      | Statut  | Remarque |
+| ----- | -------------------------------------------------------------------------- | ------------------------ | ------- | -------- |
+| [ x ] | Dépôt Git créé et partagé avec l'enseignant                                | rakotondratovomihaja-svg | Fini    |          |
+| [ x ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | rakotondratovomihaja-svg | Fini    |          |
+| [ x ] | Structure MVC en place (`controllers`, `models`, `views`, `config`)        | rakotondratovomihaja-svg | Fini    |          |
+| [ x ] | Connexion à la base configurée et testée                                   | Netanyahou               | Fini    |          |
+| [ x ] | Répartition des tâches entre les deux membres du binôme                    | Netanyahou               | Fini |          |
+| [ ]   | Lecture complète du sujet et liste des questions au besoin                 | Netanyahou               | Fini |          |
 
 ## 1. Conception de la base de données
 

@@ -11,16 +11,6 @@ use Nette\PhpGenerator\PhpNamespace;
 class ControllerCommand extends AbstractBaseCommand
 {
     /**
-     * Relative directory under app_root for controllers (skeleton: App\Controller).
-     */
-    private const CONTROLLER_DIR = 'Controller';
-
-    /**
-     * PSR-4 namespace for generated controllers.
-     */
-    private const CONTROLLER_NAMESPACE = 'App\\Controller';
-
-    /**
      * Construct
      *
      * @param array<string,mixed> $config JSON config from .runway-config.json
@@ -36,33 +26,11 @@ class ControllerCommand extends AbstractBaseCommand
      *
      * @return void
      */
-    public function execute(string $controller): void
+    public function execute(string $controller)
     {
         $io = $this->app()->io();
-
-        if (empty($this->config['runway'])) {
-            $io->warn(
-                'Using a .runway-config.json file is deprecated. Move your config values to app/config/config.php with `php runway config:migrate`.', // phpcs:ignore
-                true
-            ); // @codeCoverageIgnore
-
-            $runwayConfig = json_decode(
-                file_get_contents($this->projectRoot . '/.runway-config.json'),
-                true
-            ); // @codeCoverageIgnore
-        } else {
-            $runwayConfig = $this->config['runway'];
-        }
-
-        if (isset($runwayConfig['app_root']) === false) {
-            $io->error('app_root not set in app/config/config.php', true);
-            return;
-        }
-
-        $controller = basename($controller);
-
-        if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', str_replace('Controller', '', $controller))) {
-            $io->error('Controller name must contain only letters, numbers, and underscores.', true);
+        if (isset($this->config['app_root']) === false) {
+            $io->error('app_root not set in .runway-config.json', true);
             return;
         }
 
@@ -70,8 +38,7 @@ class ControllerCommand extends AbstractBaseCommand
             $controller .= 'Controller';
         }
 
-        $appRoot = rtrim(str_replace('\\', '/', $runwayConfig['app_root']), '/') . '/';
-        $controllerPath = $this->projectRoot . '/' . $appRoot . self::CONTROLLER_DIR . '/' . $controller . '.php';
+        $controllerPath = getcwd() . DIRECTORY_SEPARATOR . $this->config['app_root'] . 'controllers' . DIRECTORY_SEPARATOR . $controller . '.php';
         if (file_exists($controllerPath) === true) {
             $io->error($controller . ' already exists.', true);
             return;
@@ -85,12 +52,12 @@ class ControllerCommand extends AbstractBaseCommand
         $file = new PhpFile();
         $file->setStrictTypes();
 
-        $namespace = new PhpNamespace(self::CONTROLLER_NAMESPACE);
+        $namespace = new PhpNamespace('app\\controllers');
         $namespace->addUse('flight\\Engine');
 
         $class = new ClassType($controller);
         $class->addProperty('app')
-            ->setVisibility('private')
+            ->setVisibility('protected')
             ->setType('flight\\Engine')
             ->addComment('@var Engine');
         $method = $class->addMethod('__construct')
@@ -103,7 +70,7 @@ class ControllerCommand extends AbstractBaseCommand
         $namespace->add($class);
         $file->addNamespace($namespace);
 
-        $this->persistClass($controller, $file, $appRoot);
+        $this->persistClass($controller, $file);
 
         $io->ok('Controller successfully created at ' . $controllerPath, true);
     }
@@ -113,16 +80,12 @@ class ControllerCommand extends AbstractBaseCommand
      *
      * @param string    $controllerName  Name of the Controller
      * @param PhpFile   $file            Class Object from Nette\PhpGenerator
-     * @param string    $appRoot         App Root from runway config
      *
      * @return void
      */
-    protected function persistClass(string $controllerName, PhpFile $file, string $appRoot)
+    protected function persistClass(string $controllerName, PhpFile $file)
     {
         $printer = new \Nette\PhpGenerator\PsrPrinter();
-        file_put_contents(
-            $this->projectRoot . '/' . $appRoot . self::CONTROLLER_DIR . '/' . $controllerName . '.php',
-            $printer->printFile($file)
-        );
+        file_put_contents(getcwd() . DIRECTORY_SEPARATOR . $this->config['app_root'] . 'controllers' . DIRECTORY_SEPARATOR . $controllerName . '.php', $printer->printFile($file));
     }
 }
