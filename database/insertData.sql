@@ -17,7 +17,7 @@ SET NAMES utf8mb4;
 -- ---------------------------------------------------------------------
 --  1. Motos
 -- ---------------------------------------------------------------------
-INSERT INTO moto (id_moto, immatriculation, modele) VALUES
+INSERT INTO motos (id, immatriculation, modele) VALUES
     (1, '1234 TBA', 'Yamaha YBR 125'),
     (2, '2345 TBB', 'Honda CG 125'),
     (3, '3456 TBC', 'Bajaj Boxer 150'),
@@ -27,7 +27,7 @@ INSERT INTO moto (id_moto, immatriculation, modele) VALUES
 -- ---------------------------------------------------------------------
 --  2. Livreurs
 -- ---------------------------------------------------------------------
-INSERT INTO livreur (id_livreur, nom, prenom, telephone) VALUES
+INSERT INTO livreurs (id, nom, prenom, telephone) VALUES
     (1, 'Rakoto',      'Jean',  '034 11 111 11'),
     (2, 'Rasoa',       'Marie', '033 22 222 22'),
     (3, 'Randria',     'Hery',  '032 33 333 33'),
@@ -37,11 +37,11 @@ INSERT INTO livreur (id_livreur, nom, prenom, telephone) VALUES
 -- ---------------------------------------------------------------------
 --  3. Dépôts et zones de livraison
 -- ---------------------------------------------------------------------
-INSERT INTO depot (id_depot, nom) VALUES
+INSERT INTO depots (id, nom) VALUES
     (1, 'Dépôt Ankorondrano'),
     (2, 'Dépôt 67 Ha');
 
-INSERT INTO zone_livraison (id_zone, nom) VALUES
+INSERT INTO zones_livraison (id, nom) VALUES
     (1, 'Analakely'),
     (2, 'Ivandry'),
     (3, 'Isotry'),
@@ -51,7 +51,7 @@ INSERT INTO zone_livraison (id_zone, nom) VALUES
 -- ---------------------------------------------------------------------
 --  4. Distances (km, aller + retour) connues à l'avance
 -- ---------------------------------------------------------------------
-INSERT INTO distance_trajet (id_depot, id_zone, distance_km) VALUES
+INSERT INTO distances_trajets (depot_id, zone_id, distance_km) VALUES
     (1, 1, 12.00),
     (1, 2,  6.00),
     (1, 3, 16.00),
@@ -68,7 +68,7 @@ INSERT INTO distance_trajet (id_depot, id_zone, distance_km) VALUES
 --     - Depuis le 01/01/2026 : 25 % si versement >= minimum, 8 % sinon
 --     - Depuis le 11/12/2026 : 30 % et 10 %
 -- ---------------------------------------------------------------------
-INSERT INTO parametre_salaire (id_parametre, taux_haut, taux_bas, date_effet) VALUES
+INSERT INTO parametres_salaires (id, taux_haut, taux_bas, effet_date) VALUES
     (1, 25.00,  8.00, '2026-01-01'),
     (2, 30.00, 10.00, '2026-12-11');
 
@@ -76,7 +76,7 @@ INSERT INTO parametre_salaire (id_parametre, taux_haut, taux_bas, date_effet) VA
 --  6. Versement minimum par moto (historisé)
 --     La moto 1 passe de 70 000 à 75 000 Ar le 11/12/2026
 -- ---------------------------------------------------------------------
-INSERT INTO versement_minimum (id_versement_min, id_moto, montant, date_effet) VALUES
+INSERT INTO versements_minimums (id, moto_id, montant, effet_date) VALUES
     (1, 1, 70000.00, '2026-01-01'),
     (2, 2, 60000.00, '2026-01-01'),
     (3, 3, 60000.00, '2026-01-01'),
@@ -88,7 +88,7 @@ INSERT INTO versement_minimum (id_versement_min, id_moto, montant, date_effet) V
 --  7. Pannes (dates incluses)
 --     Aucune tournée n'est saisie pour une moto un jour où elle est en panne.
 -- ---------------------------------------------------------------------
-INSERT INTO panne (id_panne, id_moto, date_debut, date_fin, description) VALUES
+INSERT INTO pannes (id, moto_id, debut_date, fin_date, description) VALUES
     (1, 2, '2026-11-15', '2026-11-18', 'Panne de chaîne de transmission'),
     (2, 4, '2026-11-29', '2026-12-02', 'Problème de moteur (à cheval sur 2 mois)'),
     (3, 5, '2026-12-01', '2026-12-03', 'Crevaison et roue voilée'),
@@ -97,7 +97,7 @@ INSERT INTO panne (id_panne, id_moto, date_debut, date_fin, description) VALUES
 -- ---------------------------------------------------------------------
 --  8. Affectations journalières (qui conduit quelle moto, chaque jour)
 -- ---------------------------------------------------------------------
-INSERT INTO affectation (id_affectation, date_jour, id_moto, id_livreur) VALUES
+INSERT INTO affectations (id, jour_date, moto_id, livreur_id) VALUES
     -- 08/12/2026
     ( 1, '2026-12-08', 1, 1),
     ( 2, '2026-12-08', 2, 2),
@@ -127,10 +127,10 @@ INSERT INTO affectation (id_affectation, date_jour, id_moto, id_livreur) VALUES
 
 -- ---------------------------------------------------------------------
 --  9. Tournées
---     (date_jour, id_moto, id_depot, id_zone, début, fin, recette, carburant)
+--     (jour_date, moto_id, depot_id, zone_id, début, fin, recette, carburant)
 -- ---------------------------------------------------------------------
-INSERT INTO tournee
-    (date_jour, id_moto, id_depot, id_zone, date_debut, date_fin, recette, carburant)
+INSERT INTO tournees
+    (jour_date, moto_id, depot_id, zone_id, debut_date, fin_date, recette, carburant)
 VALUES
     -- ===== 08/12/2026 =====
     ('2026-12-08', 1, 1, 1, '2026-12-08 07:30:00', '2026-12-08 09:15:00', 32000.00, 3000.00),

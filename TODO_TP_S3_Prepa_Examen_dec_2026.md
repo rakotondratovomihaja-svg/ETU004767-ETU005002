@@ -48,7 +48,7 @@
 | [ x ] | Dépôt Git créé et partagé avec l'enseignant                                | rakotondratovomihaja-svg | Fini    |          |
 | [ x ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | rakotondratovomihaja-svg | Fini    |          |
 | [ x ] | Structure MVC en place (`controllers`, `models`, `views`, `config`)        | rakotondratovomihaja-svg | Fini    |          |
-| [ x ] | Connexion à la base configurée et testée                                   | Netanyahou               | Fini    |          |
+| [ x ] | Connexion à la base configurée et testée                                   | rakotondratovomihaja-svg | Fini    |          |
 | [ x ] | Répartition des tâches entre les deux membres du binôme                    | Netanyahou               | Fini |          |
 | [ ]   | Lecture complète du sujet et liste des questions au besoin                 | Netanyahou               | Fini |          |
 

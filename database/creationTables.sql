@@ -28,47 +28,47 @@ USE cooperative_livraison;
 
 
 
-CREATE TABLE moto (
-    id_moto          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE motos (
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
     immatriculation  VARCHAR(20)  NOT NULL,
     modele           VARCHAR(60)  NOT NULL,
-    CONSTRAINT pk_moto PRIMARY KEY (id_moto),
+    CONSTRAINT pk_motos PRIMARY KEY (id),
     CONSTRAINT uq_moto_immatriculation UNIQUE (immatriculation)
 ) ;
 
 -- Livreurs
-CREATE TABLE livreur (
-    id_livreur  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE livreurs (
+    id  INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nom         VARCHAR(60)  NOT NULL,
     prenom      VARCHAR(60)  NOT NULL,
     telephone   VARCHAR(20)  NULL,
-    CONSTRAINT pk_livreur PRIMARY KEY (id_livreur)
+    CONSTRAINT pk_livreurs PRIMARY KEY (id)
 ) ;
 
 -- Dépôts de départ (point A)
-CREATE TABLE depot (
-    id_depot  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE depots (
+    id  INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nom       VARCHAR(80)  NOT NULL,
-    CONSTRAINT pk_depot PRIMARY KEY (id_depot),
+    CONSTRAINT pk_depots PRIMARY KEY (id),
     CONSTRAINT uq_depot_nom UNIQUE (nom)
 ) ;
 
 -- Zones de livraison (point B)
-CREATE TABLE zone_livraison (
-    id_zone  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+CREATE TABLE zones_livraison (
+    id  INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nom      VARCHAR(80)  NOT NULL,
-    CONSTRAINT pk_zone_livraison PRIMARY KEY (id_zone),
-    CONSTRAINT uq_zone_livraison_nom UNIQUE (nom)
+    CONSTRAINT pk_zones_livraison PRIMARY KEY (id),
+    CONSTRAINT uq_zones_livraison_nom UNIQUE (nom)
 ) ;
 
 -- Distance connue à l'avance pour chaque couple (dépôt, zone)
-CREATE TABLE distance_trajet (
-    id_depot     INT UNSIGNED  NOT NULL,
-    id_zone      INT UNSIGNED  NOT NULL,
+CREATE TABLE distances_trajets (
+    depot_id     INT UNSIGNED  NOT NULL,
+    zone_id      INT UNSIGNED  NOT NULL,
     distance_km  DECIMAL(6,2)  NOT NULL COMMENT 'Distance totale aller + retour',
-    CONSTRAINT pk_distance_trajet PRIMARY KEY (id_depot, id_zone),
-    CONSTRAINT fk_distance_depot FOREIGN KEY (id_depot) REFERENCES depot (id_depot),
-    CONSTRAINT fk_distance_zone  FOREIGN KEY (id_zone)  REFERENCES zone_livraison (id_zone),
+    CONSTRAINT pk_distances_trajets PRIMARY KEY (depot_id, zone_id),
+    CONSTRAINT fk_distances_trajets_depot FOREIGN KEY (depot_id) REFERENCES depots (id),
+    CONSTRAINT fk_distances_trajets_zone  FOREIGN KEY (zone_id)  REFERENCES zones_livraison (id),
     CONSTRAINT ck_distance_positive CHECK (distance_km > 0)
 ) ;
 
@@ -76,27 +76,27 @@ CREATE TABLE distance_trajet (
 --  2. PARAMETRES HISTORISES (salaire)
 -- =====================================================================
 
-CREATE TABLE parametre_salaire (
-    id_parametre  INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+CREATE TABLE parametres_salaires (
+    id            INT UNSIGNED  NOT NULL AUTO_INCREMENT,
     taux_haut     DECIMAL(5,2)  NOT NULL COMMENT '% si versement >= versement minimum',
     taux_bas      DECIMAL(5,2)  NOT NULL COMMENT '% si versement <  versement minimum',
-    date_effet    DATE          NOT NULL,
-    CONSTRAINT pk_parametre_salaire PRIMARY KEY (id_parametre),
-    CONSTRAINT uq_parametre_date_effet UNIQUE (date_effet),
+    effet_date    DATE          NOT NULL,
+    CONSTRAINT pk_parametres_salaires PRIMARY KEY (id),
+    CONSTRAINT uq_parametres_salaires_effet_date UNIQUE (effet_date),
     CONSTRAINT ck_parametre_taux CHECK (
         taux_bas >= 0 AND taux_haut <= 100 AND taux_bas <= taux_haut
     )
 ) ;
 
 -- Versement minimum par moto, également historisé.
-CREATE TABLE versement_minimum (
-    id_versement_min  INT UNSIGNED   NOT NULL AUTO_INCREMENT,
-    id_moto           INT UNSIGNED   NOT NULL,
+CREATE TABLE versements_minimums (
+    id                INT UNSIGNED   NOT NULL AUTO_INCREMENT,
+    moto_id           INT UNSIGNED   NOT NULL,
     montant           DECIMAL(12,2)  NOT NULL,
-    date_effet        DATE           NOT NULL,
-    CONSTRAINT pk_versement_minimum PRIMARY KEY (id_versement_min),
-    CONSTRAINT uq_versement_moto_date UNIQUE (id_moto, date_effet),
-    CONSTRAINT fk_versement_moto FOREIGN KEY (id_moto) REFERENCES moto (id_moto),
+    effet_date        DATE           NOT NULL,
+    CONSTRAINT pk_versements_minimums PRIMARY KEY (id),
+    CONSTRAINT uq_versements_minimums_moto_date UNIQUE (moto_id, effet_date),
+    CONSTRAINT fk_versements_minimums_moto FOREIGN KEY (moto_id) REFERENCES motos (id),
     CONSTRAINT ck_versement_montant CHECK (montant >= 0)
 ) ;
 
@@ -104,17 +104,17 @@ CREATE TABLE versement_minimum (
 --  3. PANNES
 -- =====================================================================
 
--- Période d'immobilisation d'une moto (jours inclus, date_fin comprise).
-CREATE TABLE panne (
-    id_panne     INT UNSIGNED  NOT NULL AUTO_INCREMENT,
-    id_moto      INT UNSIGNED  NOT NULL,
-    date_debut   DATE          NOT NULL,
-    date_fin     DATE          NOT NULL,
+-- Période d'immobilisation d'une moto (jours inclus, fin_date comprise).
+CREATE TABLE pannes (
+    id           INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+    moto_id      INT UNSIGNED  NOT NULL,
+    debut_date   DATE          NOT NULL,
+    fin_date     DATE          NOT NULL,
     description  VARCHAR(255)  NULL,
-    CONSTRAINT pk_panne PRIMARY KEY (id_panne),
-    CONSTRAINT fk_panne_moto FOREIGN KEY (id_moto) REFERENCES moto (id_moto),
-    CONSTRAINT ck_panne_dates CHECK (date_fin >= date_debut),
-    INDEX idx_panne_moto_dates (id_moto, date_debut, date_fin)
+    CONSTRAINT pk_pannes PRIMARY KEY (id),
+    CONSTRAINT fk_pannes_moto FOREIGN KEY (moto_id) REFERENCES motos (id),
+    CONSTRAINT ck_panne_dates CHECK (fin_date >= debut_date),
+    INDEX idx_pannes_moto_dates (moto_id, debut_date, fin_date)
 ) ;
 
 -- =====================================================================
@@ -122,38 +122,38 @@ CREATE TABLE panne (
 -- =====================================================================
 
 -- Affectation du jour : quel livreur conduit quelle moto ce jour-là.
-CREATE TABLE affectation (
-    id_affectation  INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    date_jour       DATE         NOT NULL,
-    id_moto         INT UNSIGNED NOT NULL,
-    id_livreur      INT UNSIGNED NOT NULL,
-    CONSTRAINT pk_affectation PRIMARY KEY (id_affectation),
-    CONSTRAINT uq_affectation_moto_jour    UNIQUE (date_jour, id_moto),     -- R2
-    CONSTRAINT uq_affectation_livreur_jour UNIQUE (date_jour, id_livreur),  -- R1
-    CONSTRAINT fk_affectation_moto    FOREIGN KEY (id_moto)    REFERENCES moto (id_moto),
-    CONSTRAINT fk_affectation_livreur FOREIGN KEY (id_livreur) REFERENCES livreur (id_livreur)
+CREATE TABLE affectations (
+    id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    jour_date    DATE         NOT NULL,
+    moto_id      INT UNSIGNED NOT NULL,
+    livreur_id   INT UNSIGNED NOT NULL,
+    CONSTRAINT pk_affectations PRIMARY KEY (id),
+    CONSTRAINT uq_affectations_moto_jour    UNIQUE (jour_date, moto_id),     -- R2
+    CONSTRAINT uq_affectations_livreur_jour UNIQUE (jour_date, livreur_id),  -- R1
+    CONSTRAINT fk_affectations_moto    FOREIGN KEY (moto_id)    REFERENCES motos (id),
+    CONSTRAINT fk_affectations_livreur FOREIGN KEY (livreur_id) REFERENCES livreurs (id)
 ) ;
 
 -- Tournée : un départ du dépôt vers une zone (aller) puis retour au dépôt.
 -- Le livreur n'est pas stocké ici : il est déduit de l'affectation
--- (date_jour, id_moto), ce qui évite toute incohérence.
-CREATE TABLE tournee (
-    id_tournee   INT UNSIGNED   NOT NULL AUTO_INCREMENT,
-    date_jour    DATE           NOT NULL,
-    id_moto      INT UNSIGNED   NOT NULL,
-    id_depot     INT UNSIGNED   NOT NULL,
-    id_zone      INT UNSIGNED   NOT NULL,
-    date_debut   DATETIME       NOT NULL,
-    date_fin     DATETIME       NOT NULL,
+-- (jour_date, moto_id), ce qui évite toute incohérence.
+CREATE TABLE tournees (
+    id           INT UNSIGNED   NOT NULL AUTO_INCREMENT,
+    jour_date    DATE           NOT NULL,
+    moto_id      INT UNSIGNED   NOT NULL,
+    depot_id     INT UNSIGNED   NOT NULL,
+    zone_id      INT UNSIGNED   NOT NULL,
+    debut_date   DATETIME       NOT NULL,
+    fin_date     DATETIME       NOT NULL,
     recette      DECIMAL(12,2)  NOT NULL ,
     carburant    DECIMAL(12,2)  NOT NULL ,
-    CONSTRAINT pk_tournee PRIMARY KEY (id_tournee),
-    CONSTRAINT fk_tournee_affectation FOREIGN KEY (date_jour, id_moto)
-        REFERENCES affectation (date_jour, id_moto),
-    CONSTRAINT fk_tournee_trajet FOREIGN KEY (id_depot, id_zone)
-        REFERENCES distance_trajet (id_depot, id_zone),
-    CONSTRAINT ck_tournee_dates   CHECK (date_fin > date_debut),
-    CONSTRAINT ck_tournee_jour    CHECK (DATE(date_debut) = date_jour),
+    CONSTRAINT pk_tournees PRIMARY KEY (id),
+    CONSTRAINT fk_tournees_affectation FOREIGN KEY (jour_date, moto_id)
+        REFERENCES affectations (jour_date, moto_id),
+    CONSTRAINT fk_tournees_trajet FOREIGN KEY (depot_id, zone_id)
+        REFERENCES distances_trajets (depot_id, zone_id),
+    CONSTRAINT ck_tournee_dates   CHECK (fin_date > debut_date),
+    CONSTRAINT ck_tournee_jour    CHECK (DATE(debut_date) = jour_date),
     CONSTRAINT ck_tournee_montants CHECK (recette >= 0 AND carburant >= 0),
-    INDEX idx_tournee_jour_moto (date_jour, id_moto)
+    INDEX idx_tournees_jour_moto (jour_date, moto_id)
 ) ;
