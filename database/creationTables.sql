@@ -92,7 +92,7 @@ CREATE TABLE parametres_salaires (
 CREATE TABLE versements_minimums (
     id                INT UNSIGNED   NOT NULL AUTO_INCREMENT,
     moto_id           INT UNSIGNED   NOT NULL,
-    montant           DECIMAL(12,2)  NOT NULL,
+    montant           DECIMAL(12,2)  NOT NULL,  
     effet_date        DATE           NOT NULL,
     CONSTRAINT pk_versements_minimums PRIMARY KEY (id),
     CONSTRAINT uq_versements_minimums_moto_date UNIQUE (moto_id, effet_date),

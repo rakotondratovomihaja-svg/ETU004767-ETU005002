@@ -1,6 +1,7 @@
 <?php
 
 use app\controllers\ApiExampleController;
+use app\controllers\TestDonneControler;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
@@ -19,6 +20,9 @@ Flight::route('GET /test-db', function () {
         echo "Erreur de connexion : " . htmlspecialchars($e->getMessage());
     }
 });
+
+Flight::route('GET /motos', [TestDonneControler::class, 'getMotos']);
+Flight::route('GET /motos/@moto:[0-9]+', [TestDonneControler::class, 'getMoto']);
 
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware
