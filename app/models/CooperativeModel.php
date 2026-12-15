@@ -86,6 +86,12 @@ class CooperativeModel
             JOIN motos m ON m.id = a.moto_id
             JOIN livreurs l ON l.id = a.livreur_id
             WHERE a.jour_date = ?
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM pannes p
+                  WHERE p.moto_id = a.moto_id
+                    AND a.jour_date BETWEEN p.debut_date AND p.fin_date
+              )
             ORDER BY m.immatriculation
         ';
 
@@ -113,6 +119,89 @@ class CooperativeModel
         )->fetchAll(PDO::FETCH_ASSOC);
     }
 
+
+    public function getPannes (): array {
+        return $this->db->query(
+            'SELECT p.id, p.moto_id, m.immatriculation, m.modele,
+                    p.debut_date, p.fin_date, p.description
+             FROM pannes p
+             JOIN motos m ON m.id = p.moto_id
+             ORDER BY p.debut_date DESC, p.id DESC'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function panneChevauche ( int $motoId, string $debutDate, string $finDate ): bool {
+        $statement = $this->db->prepare(
+            'SELECT 1
+             FROM pannes
+             WHERE moto_id = ?
+               AND debut_date <= ?
+               AND fin_date >= ?'
+        );
+        $statement->execute([$motoId, $finDate, $debutDate]);
+        return $statement->fetchColumn() !== false;
+    }
+
+    public function tourneeDansPeriode ( int $motoId, string $debutDate, string $finDate ): bool {
+        $statement = $this->db->prepare(
+            'SELECT 1
+             FROM tournees
+             WHERE moto_id = ?
+               AND jour_date BETWEEN ? AND ?'
+        );
+        $statement->execute([$motoId, $debutDate, $finDate]);
+        return $statement->fetchColumn() !== false;
+    }
+
+    public function insererPanne ( array $donnees ): bool {
+        $statement = $this->db->prepare(
+            'INSERT INTO pannes (moto_id, debut_date, fin_date, description)
+             VALUES (?, ?, ?, ?)'
+        );
+        return $statement->execute([
+            $donnees['moto_id'],
+            $donnees['debut_date'],
+            $donnees['fin_date'],
+            $donnees['description']
+        ]);
+    }
+
+    public function getMotosDisponibles ( string $jourDate ): array {
+        $statement = $this->db->prepare(
+            'SELECT m.id, m.immatriculation, m.modele
+             FROM motos m
+             WHERE NOT EXISTS (
+                 SELECT 1
+                 FROM pannes p
+                 WHERE p.moto_id = m.id
+                   AND ? BETWEEN p.debut_date AND p.fin_date
+             )
+             ORDER BY m.immatriculation'
+        );
+        $statement->execute([$jourDate]);
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getTauxPannesParMois ( string $debutMois, string $finMois ): array {
+        $statement = $this->db->prepare(
+            'SELECT m.id, m.immatriculation, m.modele,
+                    COALESCE(p.jours_panne, 0) AS jours_panne,
+                    LEAST(COALESCE(p.jours_panne, 0), 25) AS jours_panne_retenus,
+                    ROUND(LEAST(COALESCE(p.jours_panne, 0), 25) * 100.0 / 25, 2) AS taux_panne
+             FROM motos m
+             LEFT JOIN (
+                 SELECT moto_id,
+                        SUM(DATEDIFF(LEAST(fin_date, CAST(? AS DATE)), GREATEST(debut_date, CAST(? AS DATE))) + 1) AS jours_panne
+                 FROM pannes
+                 WHERE debut_date <= CAST(? AS DATE)
+                   AND fin_date >= CAST(? AS DATE)
+                 GROUP BY moto_id
+             ) p ON p.moto_id = m.id
+             ORDER BY m.immatriculation'
+        );
+        $statement->execute([$finMois, $debutMois, $finMois, $debutMois]);
+        return $statement->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     // Verifier si le trajet depot / zone existe.
     public function trajetExiste (

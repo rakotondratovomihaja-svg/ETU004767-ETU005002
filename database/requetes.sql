@@ -104,3 +104,31 @@ ORDER BY jour_date;
 SELECT jour_date, tournee_id, immatriculation, nom, prenom, benefice
 FROM v_tournees_plus_rentables_par_jour
 ORDER BY jour_date;
+
+SET @jour_recherche = '2026-12-01';
+SELECT m.id, m.immatriculation, m.modele
+FROM motos m
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM pannes p
+    WHERE p.moto_id = m.id
+      AND @jour_recherche BETWEEN p.debut_date AND p.fin_date
+)
+ORDER BY m.immatriculation;
+
+SET @debut_mois = '2026-12-01';
+SET @fin_mois = LAST_DAY(@debut_mois);
+SELECT m.id, m.immatriculation, m.modele,
+       COALESCE(p.jours_panne, 0) AS jours_panne,
+       LEAST(COALESCE(p.jours_panne, 0), 25) AS jours_panne_retenus,
+       ROUND(LEAST(COALESCE(p.jours_panne, 0), 25) * 100.0 / 25, 2) AS taux_panne
+FROM motos m
+LEFT JOIN (
+    SELECT moto_id,
+           SUM(DATEDIFF(LEAST(fin_date, @fin_mois), GREATEST(debut_date, @debut_mois)) + 1) AS jours_panne
+    FROM pannes
+    WHERE debut_date <= @fin_mois
+      AND fin_date >= @debut_mois
+    GROUP BY moto_id
+) p ON p.moto_id = m.id
+ORDER BY m.immatriculation;
