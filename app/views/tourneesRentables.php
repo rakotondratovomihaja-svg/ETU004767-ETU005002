@@ -18,6 +18,7 @@
 $ar = fn($montant) => number_format((float) $montant, 0, ',', ' ') . ' Ar';
 ?>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Tournées les plus rentables par jour</h1>
     <p>Pour chaque jour, la tournée au bénéfice (recette − carburant) le plus élevé. En cas d'égalité, toutes les tournées ex aequo sont affichées.</p>
 

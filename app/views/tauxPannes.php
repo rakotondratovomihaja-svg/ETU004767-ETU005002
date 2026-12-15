@@ -14,6 +14,7 @@ $erreur = $erreur ?? null;
     <title>Taux de panne mensuel</title>
 </head>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Taux de panne par mois et par moto</h1>
     <form method="GET" action="/pannes/taux-mensuel">
         <label for="mois">Mois :</label>

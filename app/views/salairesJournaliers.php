@@ -20,6 +20,7 @@ $total = array_sum(array_column($salaires ?? [], 'salaire'));
     </style>
 </head>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Salaire journalier des livreurs</h1>
     <p>
         Versement du jour = total des recettes de la moto pour la journée.
