@@ -112,7 +112,7 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 | [ x ] | Cas testé : panne à cheval sur deux mois | Netanyahou | Fin | |
 | [ x ] | Résultats vérifiés à la main sur un exemple | Netanyahou | Fin | |
 
-## 6. Salaire des livreurs
+## 6. Salaire des livreurs 
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
