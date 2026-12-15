@@ -3,6 +3,7 @@
 use app\controllers\ApiExampleController;
 use app\controllers\TestDonneControler;
 use app\middlewares\SecurityHeadersMiddleware;
+use app\controllers\CooperativeController;
 use flight\Engine;
 use flight\net\Router;
 
@@ -21,8 +22,7 @@ Flight::route('GET /test-db', function () {
     }
 });
 
-Flight::route('GET /motos', [TestDonneControler::class, 'getMotos']);
-Flight::route('GET /motos/@moto:[0-9]+', [TestDonneControler::class, 'getMoto']);
+Flight::route('GET /journal-list-moto-livreurs', [CooperativeController::class, 'getJournalMotoLivreur']);
 
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware

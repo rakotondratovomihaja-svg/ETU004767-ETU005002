@@ -56,14 +56,14 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ x ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | fini | |
-| [ x ] | Modèle conceptuel de données (MCD) dessiné | | fini | |
-| [ x ] | Modèle logique de données (MLD) rédigé | | fini | |
-| [ x ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | fini | |
-| [ x ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | fini | |
-| [ x ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | fini | |
-| [ x ] | Table des pannes de moto (date de début, date de fin) | | fini | |
-| [ x ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | fini | |
+| [ x ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Modèle conceptuel de données (MCD) dessiné |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Modèle logique de données (MLD) rédigé |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | rakotondratovomihaja-svg | fini | |
+| [ x ] | Distance en km définie par couple (dépôt de départ, zone de livraison) |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Table des pannes de moto (date de début, date de fin) |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |rakotondratovomihaja-svg  | fini | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
@@ -71,12 +71,12 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ x ] | Script `insert_data.sql` créé | | Fini | |
-| [ x ] | Au moins 4 motos et 4 livreurs | | Fini | |
-| [ x ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | | Fini | |
-| [ x ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | | Fini | |
-| [ x ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | | Fini | |
-| [ x ] | Pannes insérées, dont une qui chevauche deux mois | | Fini | |
+| [ x ] | Script `insert_data.sql` créé | rakotondratovomihaja-svg  | Fini | |
+| [ x ] | Au moins 4 motos et 4 livreurs | rakotondratovomihaja-svg | Fini | |
+| [ x ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |rakotondratovomihaja-svg  | Fini | |
+| [ x ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | rakotondratovomihaja-svg | Fini | |
+| [ x ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |rakotondratovomihaja-svg  | Fini | |
+| [ x ] | Pannes insérées, dont une qui chevauche deux mois |rakotondratovomihaja-svg  | Fini | |
 
 ## 3. Saisie des tournées
 
@@ -92,7 +92,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | 1. Liste par jour des motos et du livreur correspondant | | À faire | |
+| [ x ] | 1. Liste par jour des motos et du livreur correspondant |rakotondratovomihaja-svg  | fait | |
 | [ ] | 1.a Colonne « kilomètres effectués » | | À faire | |
 | [ ] | 1.b Colonne « montant recette » | | À faire | |
 | [ ] | 1.c Colonne « montant carburant » | | À faire | |
