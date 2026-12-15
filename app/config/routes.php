@@ -25,49 +25,12 @@ $router->group('/benefices-et-rentabilite', function (Router $router) {
     $router->get('/benefice-par-moto', [CooperativeController::class, 'getBeneficeParMoto']);
     $router->get('/benefice-par-jour', [CooperativeController::class, 'getBeneficeParJour']);
     $router->get('/tournees-rentables', [CooperativeController::class, 'getTourneesPlusRentables']);
-});
-
-$router->group('/salaire-livreurs', function(Router $router) use ($app) {
-    // Affichage du salaire journalier de chaque livreur
-    $router->get('/salaires-journaliers', [CooperativeController::class, 'getSalairesJournaliers']);
-    // Pourcentages et versements minimums (formulaires + historiques)
-    $router->get('/parametres', [CooperativeController::class, 'getParametresSalaires']);
-    $router->post('/parametres/taux', [CooperativeController::class, 'postTauxSalaires']);
-    $router->post('/parametres/versement-minimum', [CooperativeController::class, 'postVersementMinimum']);
-});
-
-
-// ============================================================
-// PARTIE 3 : SAISIE DES TOURNEES
-// ============================================================
-
-$router->group('/tournees', function(Router $router) {
-
-    // Afficher le formulaire de saisie.
-    $router->get(
-        '/nouvelle',
-        [CooperativeController::class, 'afficherFormulaireTournee']
-    );
-
-    // Enregistrer une nouvelle tournee.
-    $router->post(
-        '/enregistrer',
-        [CooperativeController::class, 'enregistrerTournee']
-    );
-
 }, [SecurityHeadersMiddleware::class]);
 
-$router->group('/salaire-livreurs',function(Router $router) use ($app) {
-	
-});
-$router->group('/salaire-livreurs',function(Router $router) use ($app) {
-	
-});
-$router->group('/salaire-livreurs',function(Router $router) use ($app) {
-	
-});
- 
-
+$router->group('/tournees', function (Router $router) {
+    $router->get('/nouvelle', [CooperativeController::class, 'afficherFormulaireTournee']);
+    $router->post('/enregistrer', [CooperativeController::class, 'enregistrerTournee']);
+}, [SecurityHeadersMiddleware::class]);
 
 $router->group('/pannes', function (Router $router) {
     $router->get('/nouvelle', [CooperativeController::class, 'afficherFormulairePanne']);
