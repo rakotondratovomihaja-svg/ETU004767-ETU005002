@@ -32,6 +32,28 @@ $router->group('/benefices-et-rentabilite', function(Router $router) use ($app) 
     // Q4 : tournées les plus rentables par jour
     $router->get('/tournees-rentables', [CooperativeController::class, 'getTourneesPlusRentables']);
 });
+
+
+// ============================================================
+// PARTIE 3 : SAISIE DES TOURNEES
+// ============================================================
+
+$router->group('/tournees', function(Router $router) {
+
+    // Afficher le formulaire de saisie.
+    $router->get(
+        '/nouvelle',
+        [CooperativeController::class, 'afficherFormulaireTournee']
+    );
+
+    // Enregistrer une nouvelle tournee.
+    $router->post(
+        '/enregistrer',
+        [CooperativeController::class, 'enregistrerTournee']
+    );
+
+}, [SecurityHeadersMiddleware::class]);
+
  
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware

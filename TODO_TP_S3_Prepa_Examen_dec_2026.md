@@ -50,7 +50,7 @@
 | [ x ] | Structure MVC en place (`controllers`, `models`, `views`, `config`)        | rakotondratovomihaja-svg | Fini    |          |
 | [ x ] | Connexion à la base configurée et testée                                   | rakotondratovomihaja-svg | Fini    |          |
 | [ x ] | Répartition des tâches entre les deux membres du binôme                    | Netanyahou               | Fini |          |
-| [ ]   | Lecture complète du sujet et liste des questions au besoin                 | Netanyahou               | Fini |          |
+| [ x ]   | Lecture complète du sujet et liste des questions au besoin                 | Netanyahou               | Fini |          |
 
 ## 1. Conception de la base de données
 
@@ -82,11 +82,11 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début | | À faire | |
-| [ ] | Formulaire de saisie : date et heure de fin | | À faire | |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | | À faire | |
-| [ ] | Formulaire de saisie : montant du carburant | | À faire | |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | | À faire | |
+| [ x ] | Formulaire de saisie : date et heure de début | Netanyahou | Fini | |
+| [ x ] | Formulaire de saisie : date et heure de fin | Netanyahou | Fini | |
+| [ x ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | Netanyahou | Fini | |
+| [ x ] | Formulaire de saisie : montant du carburant | Netanyahou | Fini | |
+| [ x ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | Netanyahou | Fini | |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
