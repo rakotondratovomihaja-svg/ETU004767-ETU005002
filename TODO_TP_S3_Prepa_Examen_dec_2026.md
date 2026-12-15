@@ -45,10 +45,10 @@
 
 | ✔     | Tâche                                                                      | Qui                      | Statut  | Remarque |
 | ----- | -------------------------------------------------------------------------- | ------------------------ | ------- | -------- |
-| [ x ] | Dépôt Git créé et partagé avec l'enseignant                                | rakotondratovomihaja-svg | Fini    |          |
-| [ x ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | rakotondratovomihaja-svg | Fini    |          |
-| [ x ] | Structure MVC en place (`controllers`, `models`, `views`, `config`)        | rakotondratovomihaja-svg | Fini    |          |
-| [ x ] | Connexion à la base configurée et testée                                   | rakotondratovomihaja-svg | Fini    |          |
+| [ x ] | Dépôt Git créé et partagé avec l'enseignant                                |Mihajamampionona Koloina Valimbavaka | Fini    |          |
+| [ x ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée |Mihajamampionona Koloina Valimbavaka | Fini    |          |
+| [ x ] | Structure MVC en place (`controllers`, `models`, `views`, `config`)        |Mihajamampionona Koloina Valimbavaka | Fini    |          |
+| [ x ] | Connexion à la base configurée et testée                                   |Mihajamampionona Koloina Valimbavaka | Fini    |          |
 | [ x ] | Répartition des tâches entre les deux membres du binôme                    | Netanyahou               | Fini |          |
 | [ x ]   | Lecture complète du sujet et liste des questions au besoin                 | Netanyahou               | Fini |          |
 
@@ -57,13 +57,13 @@
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
 | [ x ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |rakotondratovomihaja-svg  | fini | |
-| [ x ] | Modèle conceptuel de données (MCD) dessiné |rakotondratovomihaja-svg  | fini | |
-| [ x ] | Modèle logique de données (MLD) rédigé |rakotondratovomihaja-svg  | fini | |
-| [ x ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | rakotondratovomihaja-svg | fini | |
-| [ x ] | Distance en km définie par couple (dépôt de départ, zone de livraison) |rakotondratovomihaja-svg  | fini | |
-| [ x ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Modèle conceptuel de données (MCD) dessiné |Mihajamampionona Koloina Valimbavaka  | fini | |
+| [ x ] | Modèle logique de données (MLD) rédigé |Mihajamampionona Koloina Valimbavaka  | fini | |
+| [ x ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | Mihajamampionona Koloina Valimbavaka | fini | |
+| [ x ] | Distance en km définie par couple (dépôt de départ, zone de livraison) |Mihajamampionona Koloina Valimbavaka  | fini | |
+| [ x ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone |Mihajamampionona Koloina Valimbavaka  | fini | |
 | [ x ] | Table des pannes de moto (date de début, date de fin) |rakotondratovomihaja-svg  | fini | |
-| [ x ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |rakotondratovomihaja-svg  | fini | |
+| [ x ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |Mihajamampionona Koloina Valimbavaka  | fini | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
@@ -71,12 +71,12 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ x ] | Script `insert_data.sql` créé | rakotondratovomihaja-svg  | Fini | |
-| [ x ] | Au moins 4 motos et 4 livreurs | rakotondratovomihaja-svg | Fini | |
-| [ x ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |rakotondratovomihaja-svg  | Fini | |
-| [ x ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | rakotondratovomihaja-svg | Fini | |
-| [ x ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |rakotondratovomihaja-svg  | Fini | |
-| [ x ] | Pannes insérées, dont une qui chevauche deux mois |rakotondratovomihaja-svg  | Fini | |
+| [ x ] | Script `insert_data.sql` créé | Mihajamampionona Koloina Valimbavaka  | Fini | |
+| [ x ] | Au moins 4 motos et 4 livreurs | Mihajamampionona Koloina Valimbavaka | Fini | |
+| [ x ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |Mihajamampionona Koloina Valimbavaka  | Fini | |
+| [ x ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | Mihajamampionona Koloina Valimbavaka | Fini | |
+| [ x ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |Mihajamampionona Koloina Valimbavaka  | Fini | |
+| [ x ] | Pannes insérées, dont une qui chevauche deux mois |Mihajamampionona Koloina Valimbavaka  | Fini | |
 
 ## 3. Saisie des tournées
 
@@ -142,11 +142,11 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Application testée de bout en bout avec le jeu de données | | À faire | |
-| [ ] | Dépôt propre : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` | | À faire | |
-| [ ] | `README.md` : installation, identifiants de test, répartition du travail | | À faire | |
-| [ ] | Dernier commit poussé avant l'heure limite | | À faire | |
-| [ ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes | | À faire | |
+| [ x ] | Application testée de bout en bout avec le jeu de données |Mihajamampionona Koloina Valimbavaka | fait | |
+| [ x ] | Dépôt propre : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` |Mihajamampionona Koloina Valimbavaka | fait | |
+| [ x ] | `README.md` : installation, identifiants de test, répartition du travail |Mihajamampionona Koloina Valimbavaka | fait | |
+| [ x ] | Dernier commit poussé avant l'heure limite |Mihajamampionona Koloina Valimbavaka | fait | |
+| [ x ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes |Mihajamampionona Koloina Valimbavaka | fait | |
 
 ---
 
