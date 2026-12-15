@@ -33,6 +33,7 @@ $router->group('/benefices-et-rentabilite', function(Router $router) use ($app) 
     $router->get('/tournees-rentables', [CooperativeController::class, 'getTourneesPlusRentables']);
 });
 
+<<<<<<< Updated upstream
 $router->group('/salaire-livreurs', function(Router $router) use ($app) {
     // Affichage du salaire journalier de chaque livreur
     $router->get('/salaires-journaliers', [CooperativeController::class, 'getSalairesJournaliers']);
@@ -63,6 +64,11 @@ $router->group('/tournees', function(Router $router) {
 
 }, [SecurityHeadersMiddleware::class]);
 
+=======
+$router->group('/salaire-livreurs',function(Router $router) use ($app) {
+	
+});
+>>>>>>> Stashed changes
  
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware

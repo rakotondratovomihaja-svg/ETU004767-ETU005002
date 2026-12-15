@@ -92,13 +92,13 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ x ] | 1. Liste par jour des motos et du livreur correspondant |rakotondratovomihaja-svg  | fait | |
-| [ x ] | 1.a Colonne « kilomètres effectués » | rakotondratovomihaja-svg| À faire | |
-| [ x ] | 1.b Colonne « montant recette » | rakotondratovomihaja-svg| À faire | |
-| [ x ] | 1.c Colonne « montant carburant » |rakotondratovomihaja-svg | À faire | |
-| [ x ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |rakotondratovomihaja-svg | À faire | |
-| [ x ] | 3. Total du montant bénéfice par jour | rakotondratovomihaja-svg| À faire | |
-| [ x ] | 4. Tournées les plus rentables par jour | rakotondratovomihaja-svg| À faire | |
+| [ x ] | 1. Liste par jour des motos et du livreur correspondant |Mihajamampionona Koloina Valimbavaka  | fait | |
+| [ x ] | 1.a Colonne « kilomètres effectués » | Mihajamampionona Koloina Valimbavaka| fait | |
+| [ x ] | 1.b Colonne « montant recette » | Mihajamampionona Koloina Valimbavaka| fait | |
+| [ x ] | 1.c Colonne « montant carburant » |Mihajamampionona Koloina Valimbavaka | fait | |
+| [ x ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |Mihajamampionona Koloina Valimbavaka |fait | |
+| [ x ] | 3. Total du montant bénéfice par jour | Mihajamampionona Koloina Valimbavaka| fait| |
+| [ x ] | 4. Tournées les plus rentables par jour | Mihajamampionona Koloina Valimbavaka| fait | |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet.
 
