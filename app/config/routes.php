@@ -56,6 +56,14 @@ $router->group('/tournees', function(Router $router) {
 
  
 
+
+$router->group('/pannes', function(Router $router) {
+    $router->get('/nouvelle', [CooperativeController::class, 'afficherFormulairePanne']);
+    $router->post('/enregistrer', [CooperativeController::class, 'enregistrerPanne']);
+    $router->get('/motos-disponibles', [CooperativeController::class, 'afficherMotosDisponibles']);
+    $router->get('/taux-mensuel', [CooperativeController::class, 'afficherTauxPannes']);
+}, [SecurityHeadersMiddleware::class]);
+
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 

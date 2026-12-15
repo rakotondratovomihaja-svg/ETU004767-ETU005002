@@ -282,6 +282,128 @@ class CooperativeController
         ]);
     }
 
+
+    public function afficherFormulairePanne (): void {
+        $com = new CooperativeModel(Flight::db());
+        Flight::render('saisiePanne', [
+            'motos' => $com->getMotos(),
+            'pannes' => $com->getPannes(),
+            'valeurs' => [],
+            'erreurs' => [],
+            'succes' => null
+        ]);
+    }
+
+    public function enregistrerPanne (): void {
+        $com = new CooperativeModel(Flight::db());
+        $data = Flight::request()->data;
+        $motoId = trim((string) ($data->moto_id ?? ''));
+        $debutDate = trim((string) ($data->debut_date ?? ''));
+        $finDate = trim((string) ($data->fin_date ?? ''));
+        $description = trim((string) ($data->description ?? ''));
+        $valeurs = [
+            'moto_id' => $motoId,
+            'debut_date' => $debutDate,
+            'fin_date' => $finDate,
+            'description' => $description
+        ];
+        $erreurs = [];
+        $moto = null;
+        if (ctype_digit($motoId) && (int) $motoId > 0) {
+            $moto = $com->getMoto((int) $motoId);
+        }
+        if ($moto === null) {
+            $erreurs[] = 'La moto selectionnee est invalide.';
+        }
+        $debutValide = $this->dateValide($debutDate);
+        $finValide = $this->dateValide($finDate);
+        if (!$debutValide) {
+            $erreurs[] = 'La date de debut est invalide.';
+        }
+        if (!$finValide) {
+            $erreurs[] = 'La date de fin est invalide.';
+        }
+        if ($debutValide && $finValide && $finDate < $debutDate) {
+            $erreurs[] = 'La date de fin doit etre posterieure ou egale a la date de debut.';
+        }
+        if ($description !== '' && (function_exists('mb_strlen') ? mb_strlen($description, 'UTF-8') : strlen($description)) > 255) {
+            $erreurs[] = 'La description ne doit pas depasser 255 caracteres.';
+        }
+        if ($moto !== null && $debutValide && $finValide && $finDate >= $debutDate) {
+            if ($com->panneChevauche((int) $motoId, $debutDate, $finDate)) {
+                $erreurs[] = 'Cette periode chevauche une panne deja enregistree pour cette moto.';
+            }
+            if ($com->tourneeDansPeriode((int) $motoId, $debutDate, $finDate)) {
+                $erreurs[] = 'Une tournee est deja enregistree pour cette moto pendant cette periode.';
+            }
+        }
+        $succes = null;
+        if (empty($erreurs)) {
+            try {
+                $com->insererPanne([
+                    'moto_id' => (int) $motoId,
+                    'debut_date' => $debutDate,
+                    'fin_date' => $finDate,
+                    'description' => $description === '' ? null : $description
+                ]);
+                $succes = 'La periode de panne a ete enregistree.';
+                $valeurs = [];
+            } catch (PDOException $e) {
+                error_log($e->getMessage());
+                $erreurs[] = "Une erreur est survenue pendant l'enregistrement de la panne.";
+            }
+        }
+        Flight::render('saisiePanne', [
+            'motos' => $com->getMotos(),
+            'pannes' => $com->getPannes(),
+            'valeurs' => $valeurs,
+            'erreurs' => $erreurs,
+            'succes' => $succes
+        ]);
+    }
+
+    public function afficherMotosDisponibles (): void {
+        $com = new CooperativeModel(Flight::db());
+        $jourDate = trim((string) (Flight::request()->query->jour_date ?? ''));
+        $erreur = null;
+        $motos = [];
+        if ($jourDate !== '') {
+            if ($this->dateValide($jourDate)) {
+                $motos = $com->getMotosDisponibles($jourDate);
+            } else {
+                $erreur = 'La date selectionnee est invalide.';
+            }
+        }
+        Flight::render('motosDisponibles', [
+            'jourDate' => $jourDate,
+            'motos' => $motos,
+            'erreur' => $erreur
+        ]);
+    }
+
+    public function afficherTauxPannes (): void {
+        $com = new CooperativeModel(Flight::db());
+        $mois = trim((string) (Flight::request()->query->mois ?? ''));
+        $erreur = null;
+        $resultats = [];
+        if ($mois !== '') {
+            if (preg_match('/^\d{4}-(0[1-9]|1[0-2])$/', $mois)) {
+                $debutMois = $mois . '-01';
+                $finMois = DateTimeImmutable::createFromFormat('!Y-m-d', $debutMois)
+                    ->modify('last day of this month')
+                    ->format('Y-m-d');
+                $resultats = $com->getTauxPannesParMois($debutMois, $finMois);
+            } else {
+                $erreur = 'Le mois doit etre au format AAAA-MM.';
+            }
+        }
+        Flight::render('tauxPannes', [
+            'mois' => $mois,
+            'resultats' => $resultats,
+            'erreur' => $erreur
+        ]);
+    }
+
     // ============================================================
     // METHODES DE VALIDATION
     // ============================================================
