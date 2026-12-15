@@ -162,4 +162,54 @@ class CooperativeModel
             $donnees['carburant']
         ]);
     }
+
+        // ---------- Partie 6 : salaire des livreurs ----------
+ 
+    // Salaire journalier de chaque livreur (vue v_salaires_livreurs_jour)
+    public function getSalairesJournaliers(): array {
+        return $this->db->query(
+            'SELECT * FROM v_salaires_livreurs_jour ORDER BY jour_date, nom, prenom'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+ 
+    // Historique des pourcentages (le plus récent en premier)
+    public function getParametresSalaires(): array {
+        return $this->db->query(
+            'SELECT id, taux_haut, taux_bas, effet_date FROM parametres_salaires ORDER BY effet_date DESC'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+ 
+    // Historique des versements minimums par moto
+    public function getVersementsMinimums(): array {
+        return $this->db->query(
+            'SELECT vm.id, vm.moto_id, m.immatriculation, m.modele, vm.montant, vm.effet_date
+             FROM versements_minimums vm
+             JOIN motos m ON m.id = vm.moto_id
+             ORDER BY vm.effet_date DESC, m.immatriculation'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+ 
+    // Dernier jour pour lequel une affectation existe (les salaires de ces jours sont "figés")
+    public function getDerniereDateActivite(): ?string {
+        $date = $this->db->query('SELECT MAX(jour_date) FROM affectations')->fetchColumn();
+        return $date ?: null;
+    }
+ 
+    // Ajoute (ou remplace, si la date d'effet existe déjà) les pourcentages
+    public function enregistrerParametreSalaire(float $tauxHaut, float $tauxBas, string $effetDate): void {
+        $statement = $this->db->prepare(
+            'INSERT INTO parametres_salaires (taux_haut, taux_bas, effet_date) VALUES (?, ?, ?)
+             ON DUPLICATE KEY UPDATE taux_haut = VALUES(taux_haut), taux_bas = VALUES(taux_bas)'
+        );
+        $statement->execute([$tauxHaut, $tauxBas, $effetDate]);
+    }
+ 
+    // Ajoute (ou remplace, si la date d'effet existe déjà) le versement minimum d'une moto
+    public function enregistrerVersementMinimum(int $motoId, float $montant, string $effetDate): void {
+        $statement = $this->db->prepare(
+            'INSERT INTO versements_minimums (moto_id, montant, effet_date) VALUES (?, ?, ?)
+             ON DUPLICATE KEY UPDATE montant = VALUES(montant)'
+        );
+        $statement->execute([$motoId, $montant, $effetDate]);
+    }
 }

@@ -116,13 +116,13 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie du versement minimum par moto | | À faire | |
-| [ ] | Versement du jour = total des recettes de la moto pour la journée | | À faire | |
-| [ ] | Règle : 25 % du versement si versement ≥ minimum | | À faire | |
-| [ ] | Règle : 8 % du versement si versement < minimum | | À faire | |
-| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application | | À faire | |
-| [ ] | Affichage du salaire journalier de chaque livreur | | À faire | |
-| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | | À faire | |
+| [ x ] | Saisie du versement minimum par moto | Mihajamampionona Koloina Valimbavaka| fait | |
+| [ x ] | Versement du jour = total des recettes de la moto pour la journée | Mihajamampionona Koloina Valimbavaka| fait | |
+| [ x ] | Règle : 25 % du versement si versement ≥ minimum |Mihajamampionona Koloina Valimbavaka | fait | | 
+| [ x ] | Règle : 8 % du versement si versement < minimum | Mihajamampionona Koloina Valimbavaka| fait | |
+| [ x ] | Pourcentages (25 % et 8 %) modifiables depuis l'application |Mihajamampionona Koloina Valimbavaka | fait | |
+| [ x ] | Affichage du salaire journalier de chaque livreur |Mihajamampionona Koloina Valimbavaka | fait | |
+| [ x ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés |Mihajamampionona Koloina Valimbavaka | fait | |
 
 Indice de conception : conserver l'historique des paramètres avec une date d'application, ou enregistrer le pourcentage utilisé au moment du calcul.
 

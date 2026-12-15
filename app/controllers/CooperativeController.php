@@ -334,4 +334,119 @@ class CooperativeController
 
         return is_finite((float) $montant);
     }
+    
+            // ---------- Partie 6 : salaire des livreurs ----------
+ 
+        // Affichage du salaire journalier de chaque livreur
+        function getSalairesJournaliers (): void {
+            $com = new CooperativeModel(Flight::db());
+            Flight::render('salairesJournaliers', [
+                'salaires' => $com->getSalairesJournaliers(),
+                'base'     => $this->base(),
+            ]);
+        }
+ 
+        // Page des paramètres : pourcentages et versements minimums (formulaires + historiques)
+        function getParametresSalaires (): void {
+            $com = new CooperativeModel(Flight::db());
+            $derniere = $com->getDerniereDateActivite();
+            $query = Flight::request()->query;
+ 
+            Flight::render('parametresSalaires', [
+                'parametres'    => $com->getParametresSalaires(),
+                'minimums'      => $com->getVersementsMinimums(),
+                'motos'         => $com->getMotos(),
+                'derniereDate'  => $derniere,
+                'dateParDefaut' => $derniere
+                    ? (new \DateTime($derniere))->modify('+1 day')->format('Y-m-d')
+                    : date('Y-m-d'),
+                'succes'        => $query['succes'] ?? null,
+                'erreur'        => $query['erreur'] ?? null,
+                'base'          => $this->base(),
+            ]);
+        }
+ 
+        // Modification des pourcentages (25 % / 8 % ...) avec une date d'effet
+        function postTauxSalaires (): void {
+            $com = new CooperativeModel(Flight::db());
+            $data = Flight::request()->data;
+ 
+            $haut = $this->nombre($data['taux_haut'] ?? null);
+            $bas  = $this->nombre($data['taux_bas'] ?? null);
+            $date = (string) ($data['effet_date'] ?? '');
+ 
+            if ($haut === null || $bas === null) {
+                $this->retour('erreur', 'Les pourcentages doivent être des nombres.');
+            }
+            if ($haut < 0 || $haut > 100 || $bas < 0 || $bas > 100) {
+                $this->retour('erreur', 'Les pourcentages doivent être compris entre 0 et 100.');
+            }
+            if ($bas > $haut) {
+                $this->retour('erreur', 'Le pourcentage bas ne peut pas dépasser le pourcentage haut.');
+            }
+            if ($message = $this->erreurDate($date, $com->getDerniereDateActivite())) {
+                $this->retour('erreur', $message);
+            }
+ 
+            $com->enregistrerParametreSalaire($haut, $bas, $date);
+            $this->retour('succes', "Pourcentages enregistrés : $haut % / $bas % à partir du "
+                . date('d/m/Y', strtotime($date)) . '.');
+        }
+ 
+        // Saisie du versement minimum d'une moto avec une date d'effet
+        function postVersementMinimum (): void {
+            $com = new CooperativeModel(Flight::db());
+            $data = Flight::request()->data;
+ 
+            $motoId  = (int) ($data['moto_id'] ?? 0);
+            $montant = $this->nombre($data['montant'] ?? null);
+            $date    = (string) ($data['effet_date'] ?? '');
+ 
+            if ($com->getMoto($motoId) === null) {
+                $this->retour('erreur', 'Moto inconnue.');
+            }
+            if ($montant === null || $montant < 0 || $montant > 999999999) {
+                $this->retour('erreur', 'Le versement minimum doit être un nombre positif.');
+            }
+            if ($message = $this->erreurDate($date, $com->getDerniereDateActivite())) {
+                $this->retour('erreur', $message);
+            }
+ 
+            $com->enregistrerVersementMinimum($motoId, $montant, $date);
+            $this->retour('succes', 'Versement minimum enregistré à partir du '
+                . date('d/m/Y', strtotime($date)) . '.');
+        }
+ 
+        // ---------- Outils privés ----------
+ 
+        private function base (): string {
+            return rtrim(Flight::request()->base, '/');
+        }
+ 
+        // Accepte "25", "25.5" ou "25,5" ; null si ce n'est pas un nombre
+        private function nombre (mixed $valeur): ?float {
+            $valeur = str_replace([' ', ','], ['', '.'], trim((string) $valeur));
+            return is_numeric($valeur) ? (float) $valeur : null;
+        }
+ 
+        // Une date d'effet ne doit pas modifier des salaires déjà calculés :
+        // elle doit être postérieure au dernier jour d'activité enregistré.
+        private function erreurDate (string $date, ?string $derniereDate): ?string {
+            $d = \DateTime::createFromFormat('Y-m-d', $date);
+            if (!$d || $d->format('Y-m-d') !== $date) {
+                return "La date d'effet est invalide.";
+            }
+            if ($derniereDate !== null && $date <= $derniereDate) {
+                return "La date d'effet doit être postérieure au "
+                    . date('d/m/Y', strtotime($derniereDate))
+                    . " (dernier jour déjà calculé) pour ne pas modifier les anciens salaires.";
+            }
+            return null;
+        }
+ 
+        // Redirection après un POST, avec un message affiché sur la page des paramètres
+        private function retour (string $type, string $message): never {
+            Flight::redirect('/salaire-livreurs/parametres?' . $type . '=' . rawurlencode($message));
+            exit;
+        }
 }

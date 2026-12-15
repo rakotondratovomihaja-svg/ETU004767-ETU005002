@@ -33,6 +33,15 @@ $router->group('/benefices-et-rentabilite', function(Router $router) use ($app) 
     $router->get('/tournees-rentables', [CooperativeController::class, 'getTourneesPlusRentables']);
 });
 
+$router->group('/salaire-livreurs', function(Router $router) use ($app) {
+    // Affichage du salaire journalier de chaque livreur
+    $router->get('/salaires-journaliers', [CooperativeController::class, 'getSalairesJournaliers']);
+    // Pourcentages et versements minimums (formulaires + historiques)
+    $router->get('/parametres', [CooperativeController::class, 'getParametresSalaires']);
+    $router->post('/parametres/taux', [CooperativeController::class, 'postTauxSalaires']);
+    $router->post('/parametres/versement-minimum', [CooperativeController::class, 'postVersementMinimum']);
+});
+
 
 // ============================================================
 // PARTIE 3 : SAISIE DES TOURNEES
