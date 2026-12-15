@@ -1,5 +1,5 @@
 <?php
-namespace App\Models;
+namespace app\models;
 
 use PDO;
 
@@ -19,6 +19,30 @@ class CooperativeModel
     }
 
     public function getJournalMotoLivreur(): array {
-        return $this->db->query('SELECT * FROM v_affectations_motos_livreurs')->fetchAll(PDO::FETCH_ASSOC);
+        return $this->db->query(
+            'SELECT * FROM v_affectations_motos_livreurs
+             ORDER BY jour_date, immatriculation, tournee_id'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    // Q2 : total du bénéfice par moto (vue v_benefice_par_moto)
+    public function getBeneficeParMoto(): array {
+        return $this->db->query(
+            'SELECT * FROM v_benefice_par_moto ORDER BY total_benefice DESC, immatriculation'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+ 
+    // Q3 : total du bénéfice par jour (vue v_benefice_par_jour)
+    public function getBeneficeParJour(): array {
+        return $this->db->query(
+            'SELECT * FROM v_benefice_par_jour ORDER BY jour_date'
+        )->fetchAll(PDO::FETCH_ASSOC);
+    }
+ 
+    // Q4 : tournées les plus rentables par jour (vue v_tournees_plus_rentables_par_jour)
+    public function getTourneesPlusRentablesParJour(): array {
+        return $this->db->query(
+            'SELECT * FROM v_tournees_plus_rentables_par_jour ORDER BY jour_date, tournee_id'
+        )->fetchAll(PDO::FETCH_ASSOC);
     }
 }

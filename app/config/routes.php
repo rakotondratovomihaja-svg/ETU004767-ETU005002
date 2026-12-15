@@ -22,8 +22,17 @@ Flight::route('GET /test-db', function () {
     }
 });
 
-Flight::route('GET /journal-list-moto-livreurs', [CooperativeController::class, 'getJournalMotoLivreur']);
-
+$router->group('/benefices-et-rentabilite', function(Router $router) use ($app) {
+    // Q1 : liste par jour des motos et du livreur correspondant
+    $router->get('/journal-list-moto-livreurs', [CooperativeController::class, 'getJournalMotoLivreur']);
+    // Q2 : total du bénéfice par moto
+    $router->get('/benefice-par-moto', [CooperativeController::class, 'getBeneficeParMoto']);
+    // Q3 : total du bénéfice par jour
+    $router->get('/benefice-par-jour', [CooperativeController::class, 'getBeneficeParJour']);
+    // Q4 : tournées les plus rentables par jour
+    $router->get('/tournees-rentables', [CooperativeController::class, 'getTourneesPlusRentables']);
+});
+ 
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
