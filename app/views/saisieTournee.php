@@ -35,6 +35,7 @@ $succes = $succes ?? null;
 </head>
 
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
 
 <div class="conteneur">
 

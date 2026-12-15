@@ -20,6 +20,7 @@ $ar = fn($montant) => number_format((float) $montant, 0, ',', ' ') . ' Ar';
     </style>
 </head>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Liste journalière des motos et des livreurs</h1>
 
     <?php if (empty($journal)): ?>

@@ -27,6 +27,7 @@ $jma = fn($date) => date('d/m/Y', strtotime($date));
     </style>
 </head>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Paramètres des salaires</h1>
     <p><a href="<?= htmlspecialchars($base) ?>/salaire-livreurs/salaires-journaliers">Voir le salaire journalier des livreurs</a></p>
 

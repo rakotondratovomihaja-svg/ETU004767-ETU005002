@@ -18,6 +18,7 @@
 $ar = fn($montant) => number_format((float) $montant, 0, ',', ' ') . ' Ar';
 ?>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Total du bénéfice par jour</h1>
     <p>Bénéfice = recette − carburant.</p>
 

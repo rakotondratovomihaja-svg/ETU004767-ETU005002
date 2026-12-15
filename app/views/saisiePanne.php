@@ -16,6 +16,7 @@ $succes = $succes ?? null;
     <title>Saisie d'une panne</title>
 </head>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Enregistrer une periode de panne</h1>
     <?php if ($succes !== null): ?>
         <p><?= $echapper($succes) ?></p>

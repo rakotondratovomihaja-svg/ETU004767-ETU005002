@@ -130,14 +130,13 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Routes définies et documentées | | À faire | |
-| [ ] | Page liste journalière motos / livreurs (requête 1) | | À faire | |
-| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | | À faire | |
-| [ ] | Page des tournées les plus rentables par jour (requête 4) | | À faire | |
-| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes | | À faire | |
-| [ ] | Page salaire journalier et page de paramétrage des pourcentages | | À faire | |
-| [ ] | Navigation entre les pages (menu) | | À faire | |
-
+| [ x ] | Routes définies et documentées | Netanyahou | Fini | |
+| [ ] | Page liste journalière motos / livreurs (requête 1) | Netanyahou | Fini | |
+| [ x ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | Netanyahou | Fini | |
+| [ x ] | Page des tournées les plus rentables par jour (requête 4) | Netanyahou | Fini | |
+| [ x ] | Pages pannes : saisie, motos disponibles, taux de pannes | Netanyahou | Fini | |
+| [ x ] | Page salaire journalier et page de paramétrage des pourcentages | Netanyahou | Fini | |
+| [ x ] | Navigation entre les pages (menu) | Netanyahou | Fini | |
 ## 8. Finalisation
 
 | ✔ | Tâche | Qui | Statut | Remarque |

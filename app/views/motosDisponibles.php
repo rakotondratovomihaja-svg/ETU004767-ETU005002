@@ -14,6 +14,7 @@ $erreur = $erreur ?? null;
     <title>Motos disponibles</title>
 </head>
 <body>
+    <?php require __DIR__ . '/navigation.php'; ?>
     <h1>Motos disponibles a une date</h1>
     <form method="GET" action="/pannes/motos-disponibles">
         <label for="jour_date">Date :</label>
